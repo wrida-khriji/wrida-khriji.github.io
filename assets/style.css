@@ -410,11 +410,19 @@ html.lab-flat .station h3{font-size:22px}
 html.lab-flat .station .proj-body p{font-size:15px}
 .room,.deco{pointer-events:none}
 
-/* photo */
-.hero-photo{position:absolute;left:calc(50% + 10px);top:50%;width:min(34%,220px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;transform:translate(-50%,-50%);
-  border:3px solid rgba(176,104,52,.65);box-shadow:0 0 0 8px rgba(184,87,42,.12),0 0 60px rgba(184,87,42,.55),0 20px 50px -10px rgba(90,55,25,0.32)}
-img.avatar{object-fit:cover;border-radius:50%;padding:0;border:2px solid rgba(176,104,52,.5)}
-@media (max-width:640px){.hero-photo{width:min(42%,180px)}}
+/* photo : badge d'accès rectangulaire */
+.badge{position:absolute;left:calc(50% + 10px);top:50%;transform:translate(-50%,-50%) rotate(-3deg);margin:0;width:min(40%,232px);
+  background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:10px 10px 12px;
+  box-shadow:0 0 0 6px rgba(184,87,42,.10),0 30px 60px -20px rgba(90,55,25,.55),0 0 60px rgba(222,160,95,.45)}
+.badge::before{content:"";position:absolute;left:50%;top:-16px;width:46px;height:12px;transform:translateX(-50%);border-radius:6px 6px 2px 2px;background:var(--accent-deep);box-shadow:0 0 0 3px var(--card) inset}
+.badge-top{display:flex;align-items:center;justify-content:space-between;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 2px 8px}
+.badge-led{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(94,138,71,.2)}
+.hero-photo{display:block;width:100%;height:auto;aspect-ratio:395/418;object-fit:cover;border-radius:8px}
+.badge figcaption{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:9px;line-height:1.2}
+.badge figcaption b{font:600 .95rem var(--head)}
+.badge figcaption .mono{font-size:.58rem;color:var(--muted);letter-spacing:.1em}
+img.avatar{object-fit:cover;border-radius:10px;padding:0;border:2px solid rgba(176,104,52,.5)}
+@media (max-width:640px){.badge{width:min(50%,190px)}}
 
 /* habillage labo des autres sections */
 .st-link{align-self:flex-start;margin-top:6px;font:600 15px var(--sans);color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
