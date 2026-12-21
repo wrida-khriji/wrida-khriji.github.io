@@ -194,20 +194,24 @@
   }
 
   /* ---- Le labo : couloir 3D parcouru au défilement ---- */
-  var lab = document.getElementById("labo");
+  var lab = document.getElementById("building");
   if (lab) (function () {
     var world = lab.querySelector(".lab-world");
     var stations = [].slice.call(lab.querySelectorAll(".station"));
-    var N = stations.length, GAP = 1300, VIEW = 430, SIDE = 330, Z0 = 600, UNITS = N + 1.5;
+    var N = stations.length, GAP = 1300, VIEW = 480, SIDE = 330, Z0 = 600, UNITS = N + 1.5;
     var ZONES = {
-      A: { fr: "Zone A · Logiciel", en: "Zone A · Software" },
-      B: { fr: "Zone B · Mécanique & hydraulique", en: "Zone B · Mechanics & hydraulics" },
-      C: { fr: "Zone C · Embarqué, IoT & IA", en: "Zone C · Embedded, IoT & AI" }
+      A: { fr: "Aile A · Accueil & parcours", en: "Wing A · Welcome & experience" },
+      B: { fr: "Aile B · Logiciel", en: "Wing B · Software" },
+      C: { fr: "Aile C · Mécanique & hydraulique", en: "Wing C · Mechanics & hydraulics" },
+      D: { fr: "Aile D · Embarqué, IoT & IA", en: "Wing D · Embedded, IoT & AI" },
+      E: { fr: "Aile E · Recherche & savoirs", en: "Wing E · Research & knowledge" },
+      F: { fr: "Aile F · Communication", en: "Wing F · Communication" }
     };
     var endZ = -(N + 1) * GAP;
     stations.forEach(function (st, i) {
       st._z = -(i + 1) * GAP; st._s = st.getAttribute("data-side") === "l" ? -1 : 1;
-      st.style.transform = "translate3d(" + (st._s * SIDE) + "px,-40px," + st._z + "px) rotateY(" + (-st._s * 16) + "deg)";
+      st.style.transform = "translate3d(" + (st._s * SIDE) + "px,10px," + st._z + "px) rotateY(" + (-st._s * 16) + "deg)";
+      st._leaves = st.querySelectorAll(".leaf");
     });
 
     /* décor : salles, sols, murs, plafonds, pastilles, panneaux de zone, mur de sortie */
@@ -215,39 +219,42 @@
     for (var k = 0; k < N + 3; k++) {
       var z = Z0 - k * GAP;
       html += '<div class="room" data-z="' + z + '">' +
-        '<div class="pl floor" style="transform:translate3d(-1000px,380px,' + z + 'px) rotateX(-90deg)"></div>' +
-        '<div class="pl ceil" style="transform:translate3d(-1000px,-460px,' + z + 'px) rotateX(-90deg)"></div>' +
-        '<div class="pl wall" style="transform:translate3d(-1000px,-460px,' + z + 'px) rotateY(90deg)"></div>' +
-        '<div class="pl wall" style="transform:translate3d(1000px,-460px,' + z + 'px) rotateY(90deg)"></div></div>';
+        '<div class="pl floor" style="transform:translate3d(-1000px,520px,' + z + 'px) rotateX(-90deg)"></div>' +
+        '<div class="pl ceil" style="transform:translate3d(-1000px,-640px,' + z + 'px) rotateX(-90deg)"></div>' +
+        '<div class="pl wall" style="transform:translate3d(-1000px,-640px,' + z + 'px) rotateY(90deg)"></div>' +
+        '<div class="pl wall" style="transform:translate3d(1000px,-640px,' + z + 'px) rotateY(90deg)"></div></div>';
     }
     var lastZone = null;
     stations.forEach(function (st, i) {
       var x = st._s * SIDE;
-      html += '<div class="deco" data-z="' + st._z + '" style="transform:translate3d(' + x + 'px,379px,' + st._z + 'px) rotateX(90deg)"><div class="pad"></div></div>';
-      html += '<div class="deco" data-z="' + (st._z + 430) + '" style="transform:translate3d(' + x + 'px,379px,' + (st._z + 430) + 'px) rotateX(90deg)"><div class="fnum">' + (i < 9 ? "0" : "") + (i + 1) + "</div></div>";
+      html += '<div class="deco" data-z="' + st._z + '" style="transform:translate3d(' + x + 'px,519px,' + st._z + 'px) rotateX(90deg)"><div class="pad"></div></div>';
+      html += '<div class="deco" data-z="' + (st._z + 430) + '" style="transform:translate3d(' + x + 'px,519px,' + (st._z + 430) + 'px) rotateX(90deg)"><div class="fnum">' + (i < 9 ? "0" : "") + (i + 1) + "</div></div>";
       var zn = st.getAttribute("data-zone");
       if (zn !== lastZone) {
         lastZone = zn;
         var wx = -st._s * 995, ry = st._s < 0 ? -90 : 90;
-        html += '<div class="deco zone-deco" data-z="' + (st._z + 650) + '" data-zone="' + zn + '" style="transform:translate3d(' + wx + "px,-150px," + (st._z + 650) + "px) rotateY(" + ry + 'deg)"><div class="zsign"><span>ZONE ' + zn + '</span><b></b></div></div>';
+        html += '<div class="deco zone-deco" data-z="' + (st._z + 650) + '" data-zone="' + zn + '" style="transform:translate3d(' + wx + "px,-150px," + (st._z + 650) + "px) rotateY(" + ry + 'deg)"><div class="zsign"><span class="zk"></span><b></b></div></div>';
       }
     });
-    html += '<div class="deco end-deco" data-z="' + (endZ - 400) + '" style="transform:translate3d(-1000px,-460px,' + (endZ - 400) + 'px)"><div class="pl end" style="pointer-events:auto"><div class="end-in">' +
-      '<p>LAB · W. KHRIJI</p><b class="end-t"></b><div class="btns"><a class="primary" href="#parcours"></a><a href="#contact"></a></div></div></div></div>';
+    html += '<div class="deco end-deco" data-z="' + (endZ - 400) + '" style="transform:translate3d(-1000px,-640px,' + (endZ - 400) + 'px)"><div class="pl end" style="pointer-events:auto"><div class="end-in">' +
+      '<p>LAB · W. KHRIJI</p><b class="end-t"></b><div class="btns"><a class="primary" href="#"></a><a href="#top"></a></div></div></div></div>';
     world.insertAdjacentHTML("afterbegin", html);
     rooms = [].slice.call(world.querySelectorAll(".room, .deco"));
     function fillTexts() {
       var l = root.getAttribute("data-lang") || "fr";
       world.querySelectorAll(".zone-deco").forEach(function (d) {
-        d.querySelector("b").textContent = ZONES[d.getAttribute("data-zone")][l].split(" · ")[1];
+        var zt = ZONES[d.getAttribute("data-zone")][l].split(" · ");
+        d.querySelector(".zk").textContent = zt[0]; d.querySelector("b").textContent = zt[1];
       });
       var e = world.querySelector(".end-in");
-      e.querySelector(".end-t").textContent = l === "fr" ? "Fin de la visite" : "End of the tour";
-      e.querySelector("a.primary").textContent = l === "fr" ? "Voir mon parcours" : "See my experience";
-      e.querySelector("a:not(.primary)").textContent = l === "fr" ? "Me contacter" : "Contact me";
+      e.querySelector(".end-t").textContent = l === "fr" ? "Merci de votre visite" : "Thanks for visiting";
+      var cv = e.querySelector("a.primary");
+      cv.textContent = l === "fr" ? "Télécharger mon CV" : "Download my résumé";
+      cv.href = l === "fr" ? "cv/Wrida_Khriji_CV_FR.pdf" : "cv/Wrida_Khriji_CV_EN.pdf"; cv.target = "_blank";
+      e.querySelector("a:not(.primary)").textContent = l === "fr" ? "Revenir à l’entrée" : "Back to the entrance";
     }
     fillTexts();
-    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { fillTexts(); cur = -1; tick(); }); });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { fillTexts(); if (!flat) centerPanels(); cur = -1; tick(); }); });
 
     /* positions de caméra */
     var pts = [{ x: 0, z: Z0 + 300 }];
@@ -267,9 +274,9 @@
 
     /* HUD */
     var hud = lab.querySelector(".lab-hud"), hudSt = lab.querySelector(".hud-st"), hudZone = lab.querySelector(".hud-zone");
-    var ticks = lab.querySelector(".hud-ticks"), doors = lab.querySelectorAll(".door"), sign = lab.querySelector(".door-sign");
+    var ticks = lab.querySelector(".hud-ticks"), doors = lab.querySelectorAll(".door"), sign = lab.querySelector(".entrance");
     for (var t = 0; t < N; t++) {
-      var bt = document.createElement("button"); bt.type = "button"; bt.setAttribute("aria-label", "Poste " + (t + 1));
+      var bt = document.createElement("button"); bt.type = "button"; bt.setAttribute("aria-label", "Porte " + (t + 1));
       (function (n) { bt.addEventListener("click", function () { goTo(n + 1.15); }); })(t);
       ticks.appendChild(bt);
     }
@@ -281,6 +288,20 @@
     }
 
     var flat = false, target = 0, cur = -1, raf = 0;
+    /* menu « plan » : saute à la porte voulue */
+    var navMap = [];
+    document.querySelectorAll('a[href^="#door-"]').forEach(function (a) {
+      var st = document.getElementById(a.getAttribute("href").slice(1)), i = stations.indexOf(st);
+      if (i < 0) return;
+      if (a.closest(".links")) navMap.push({ a: a, i: i });
+      a.addEventListener("click", function (e) { if (flat) return; e.preventDefault(); goTo(i + 1.15); });
+    });
+    document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+    });
+    function centerPanels() {
+      stations.forEach(function (st) { st.style.top = (-st.offsetHeight / 2) + "px"; });
+    }
     function readScroll() {
       var r = lab.getBoundingClientRect();
       target = clamp(-r.top / Math.max(1, span()), 0, 1) * UNITS;
@@ -290,7 +311,9 @@
       world.style.transform = "translate3d(" + (-c.x).toFixed(1) + "px,0," + (-c.z).toFixed(1) + "px)";
       doors[0].style.transform = "translateX(" + (-c.door * 101) + "%)";
       doors[1].style.transform = "translateX(" + (c.door * 101) + "%)";
-      sign.style.opacity = clamp(1 - c.door * 2.5, 0, 1);
+      sign.style.opacity = clamp(1 - c.door * 1.8, 0, 1);
+      sign.style.transform = "scale(" + (1 + c.door * 0.08) + ")";
+      sign.style.display = c.door > 0.98 ? "none" : "";
       hud.style.opacity = clamp((u - 0.6) * 3, 0, 1);
       stations.forEach(function (st) {
         var d = c.z - st._z;
@@ -298,6 +321,11 @@
         st.style.visibility = vis ? "visible" : "hidden";
         if (vis) st.style.opacity = clamp(1 - (d - 1400) / 4200, 0.06, 1) * clamp((d - 110) / 120, 0, 1);
         st.classList.toggle("on", Math.abs(d - VIEW) < 240);
+        if (vis) {
+          var op = clamp((1900 - d) / 1250, 0, 1); op = op * op * (3 - 2 * op);
+          st._leaves[0].style.transform = "translateX(" + (-op * 101) + "%)";
+          st._leaves[1].style.transform = "translateX(" + (op * 101) + "%)";
+        }
       });
       rooms.forEach(function (rm) {
         var z = +rm.getAttribute("data-z"), isRoom = rm.classList.contains("room");
@@ -308,10 +336,13 @@
       var idx = clamp(Math.round(u - 0.2), 1, N);
       if (u >= N + 0.7) { hudSt.textContent = l === "fr" ? "Sortie" : "Exit"; hudZone.textContent = "LAB · W. KHRIJI"; }
       else {
-        hudSt.textContent = (l === "fr" ? "Poste " : "Station ") + (idx < 10 ? "0" : "") + idx + " / " + N;
+        hudSt.textContent = (l === "fr" ? "Porte " : "Door ") + (idx < 10 ? "0" : "") + idx + " / " + N;
         hudZone.textContent = ZONES[stations[idx - 1].getAttribute("data-zone")][l];
       }
       tickBtns.forEach(function (b, i) { b.classList.toggle("on", i === idx - 1 && u < N + 0.7); });
+      var act = null;
+      navMap.forEach(function (m) { if (u >= 0.7 && idx - 1 >= m.i) act = m.a; });
+      navMap.forEach(function (m) { m.a.classList.toggle("active", m.a === act); });
     }
     function tick() {
       raf = 0;
@@ -328,11 +359,12 @@
       flat = mq.matches || reduce;
       root.classList.toggle("lab-flat", flat);
       lab.style.height = flat ? "" : (UNITS * 85 + 100) + "vh";
-      if (!flat) { readScroll(); cur = -1; tick(); }
+      stations.forEach(function (st) { st.style.top = ""; });
+      if (!flat) { centerPanels(); readScroll(); cur = -1; tick(); }
     }
     if (mq.addEventListener) mq.addEventListener("change", setMode); else mq.addListener(setMode);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", function () { if (!flat) centerPanels(); onScroll(); });
     setMode();
   })();
 
