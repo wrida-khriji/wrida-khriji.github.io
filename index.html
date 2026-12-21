@@ -11,10 +11,11 @@
 <meta property="og:image" content="https://wrida-khriji.github.io/assets/img/og.jpg">
 <meta property="og:url" content="https://wrida-khriji.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -27,6 +28,7 @@
       <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
       <a href="#publications">Publications</a>
       <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+      <a href="#formation"><span lang="fr">Formation</span><span lang="en">Education</span></a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
@@ -39,7 +41,9 @@
 <main>
 
 <!-- ============ HERO ============ -->
-<section class="hero wrap">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="floor"></div><div class="glow g1"></div><div class="glow g2"></div></div>
+  <div class="wrap hero-in">
   <div class="hero-text reveal">
     <p class="eyebrow"><span class="dot"></span>
       <span lang="fr">Ouverte aux opportunités · Tunisie &amp; international</span>
@@ -62,7 +66,12 @@
     </div>
   </div>
 
-  <aside class="card id-card reveal" aria-label="Fiche">
+  <div class="hero-3d reveal">
+  <canvas id="orb" aria-hidden="true"></canvas>
+  </div>
+  </div>
+  <div class="wrap id-wrap reveal">
+  <aside class="card id-card id-bar" aria-label="Fiche">
     <div class="id-head">
       <div class="avatar" aria-hidden="true">WK</div>
       <div>
@@ -84,6 +93,7 @@
       <div><b>4</b><span lang="fr">domaines d’ingénierie</span><span lang="en">engineering fields</span></div>
     </div>
   </aside>
+  </div>
 </section>
 
 <!-- ============ DOMAINES ============ -->
@@ -113,7 +123,7 @@
 <!-- ============ PARCOURS ============ -->
 <section class="section wrap" id="parcours">
   <div class="sec-head reveal">
-    <p class="kicker mono"><span lang="fr">Parcours</span><span lang="en">Experience</span></p>
+    <p class="kicker mono"><span class="kn">01</span><span lang="fr">Parcours</span><span lang="en">Experience</span></p>
     <h2><span lang="fr">Du laboratoire à l’atelier</span><span lang="en">From the lab to the workshop</span></h2>
   </div>
 
@@ -181,7 +191,7 @@
 <!-- ============ PROJETS ============ -->
 <section class="section wrap" id="projets">
   <div class="sec-head reveal">
-    <p class="kicker mono"><span lang="fr">Projets</span><span lang="en">Projects</span></p>
+    <p class="kicker mono"><span class="kn">02</span><span lang="fr">Projets</span><span lang="en">Projects</span></p>
     <h2><span lang="fr">Des réalisations concrètes</span><span lang="en">Real, working systems</span></h2>
     <div class="filters" role="tablist" aria-label="Filtre">
       <button class="chip on" data-filter="all"><span lang="fr">Tous</span><span lang="en">All</span></button>
@@ -371,7 +381,7 @@
 <!-- ============ PUBLICATIONS ============ -->
 <section class="section wrap" id="publications">
   <div class="sec-head reveal">
-    <p class="kicker mono">Publications</p>
+    <p class="kicker mono"><span class="kn">03</span>Publications</p>
     <h2><span lang="fr">Recherche à comité de lecture</span><span lang="en">Peer-reviewed research</span></h2>
     <p class="sec-sub"><span lang="fr">Algorithmes d’optimisation métaheuristiques et hybrides appliqués aux systèmes énergétiques.</span><span lang="en">Metaheuristic and hybrid optimization algorithms applied to energy systems.</span></p>
   </div>
@@ -404,7 +414,7 @@
 <!-- ============ COMPETENCES ============ -->
 <section class="section wrap" id="competences">
   <div class="sec-head reveal">
-    <p class="kicker mono"><span lang="fr">Compétences</span><span lang="en">Skills</span></p>
+    <p class="kicker mono"><span class="kn">04</span><span lang="fr">Compétences</span><span lang="en">Skills</span></p>
     <h2><span lang="fr">Une boîte à outils pluridisciplinaire</span><span lang="en">A multidisciplinary toolkit</span></h2>
   </div>
   <div class="skills">
@@ -426,7 +436,7 @@
 <!-- ============ FORMATION ============ -->
 <section class="section wrap edu" id="formation">
   <div class="sec-head reveal">
-    <p class="kicker mono"><span lang="fr">Formation</span><span lang="en">Education</span></p>
+    <p class="kicker mono"><span class="kn">05</span><span lang="fr">Formation</span><span lang="en">Education</span></p>
     <h2><span lang="fr">Formation &amp; certifications</span><span lang="en">Education &amp; certifications</span></h2>
   </div>
   <div class="edu-grid">
@@ -457,7 +467,7 @@
 <section class="section wrap" id="contact">
   <div class="contact reveal">
     <div>
-      <p class="kicker mono">Contact</p>
+      <p class="kicker mono"><span class="kn">06</span>Contact</p>
       <h2><span lang="fr">Construisons quelque chose de solide.</span><span lang="en">Let’s build something solid.</span></h2>
       <p class="sec-sub"><span lang="fr">Disponible pour des postes en développement logiciel, systèmes embarqués, IA appliquée ou ingénierie industrielle, ainsi que pour des projets de recherche.</span><span lang="en">Available for roles in software development, embedded systems, applied AI or industrial engineering, and for research projects.</span></p>
     </div>
