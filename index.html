@@ -25,7 +25,7 @@
     <a href="#top" class="brand" aria-label="Accueil"><span class="mono-mark">WK</span><span class="brand-name">Wrida Khriji</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Experience</span></a>
-      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#projets"><span lang="fr">Le labo</span><span lang="en">The lab</span></a>
       <a href="#publications">Publications</a>
       <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
       <a href="#formation"><span lang="fr">Formation</span><span lang="en">Education</span></a>
@@ -59,7 +59,7 @@
       <span lang="en">I build systems that work in the field: management software used daily by an industrial workshop, autonomous connected devices, AI models applied to sensor data, and mechanical, hydraulic and refrigeration design studies.</span>
     </p>
     <div class="cta">
-      <a class="btn primary" href="#projets"><span lang="fr">Voir les projets</span><span lang="en">See projects</span></a>
+      <a class="btn primary" href="#projets"><span lang="fr">Entrer dans le labo</span><span lang="en">Enter the lab</span></a>
       <a class="btn" href="cv/Wrida_Khriji_CV_FR.pdf" target="_blank" rel="noopener" lang="fr">Télécharger le CV</a>
       <a class="btn" href="cv/Wrida_Khriji_CV_EN.pdf" target="_blank" rel="noopener" lang="en">Download résumé</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/wrida-khriji-465916253" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -188,23 +188,18 @@
   </ol>
 </section>
 
-<!-- ============ PROJETS ============ -->
-<section class="section wrap" id="projets">
-  <div class="sec-head reveal">
-    <p class="kicker mono"><span class="kn">02</span><span lang="fr">Projets</span><span lang="en">Projects</span></p>
-    <h2><span lang="fr">Des réalisations concrètes</span><span lang="en">Real, working systems</span></h2>
-    <div class="filters" role="tablist" aria-label="Filtre">
-      <button class="chip on" data-filter="all"><span lang="fr">Tous</span><span lang="en">All</span></button>
-      <button class="chip" data-filter="soft"><span lang="fr">Logiciel</span><span lang="en">Software</span></button>
-      <button class="chip" data-filter="emb"><span lang="fr">Embarqué &amp; IA</span><span lang="en">Embedded &amp; AI</span></button>
-      <button class="chip" data-filter="ind"><span lang="fr">Industriel</span><span lang="en">Industrial</span></button>
-    </div>
+<!-- ============ LABO (projets) ============ -->
+<section class="section" id="projets">
+  <div class="wrap sec-head reveal">
+    <p class="kicker mono"><span class="kn">02</span><span lang="fr">Le labo</span><span lang="en">The lab</span></p>
+    <h2><span lang="fr">Entrez dans mon laboratoire</span><span lang="en">Step into my lab</span></h2>
+    <p class="sec-sub"><span lang="fr">Faites défiler pour avancer&nbsp;: chaque poste présente un projet réel, du logiciel à la mécanique en passant par l’embarqué et l’IA.</span><span lang="en">Scroll to walk through: each station shows a real project, from software to mechanics, embedded systems and AI.</span></p>
   </div>
-
-  <div class="grid" data-filter="all">
-
-    <!-- Suivi atelier -->
-    <article class="proj feature reveal" data-cat="soft">
+  <div class="lab" id="labo">
+    <div class="lab-stage">
+      <div class="lab-world" aria-label="Projets">
+    <article class="station feature" data-zone="A" data-side="l">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 01</div>
       <div class="gallery">
         <button type="button" class="g-main" aria-label="Agrandir / Enlarge">
           <span class="ui-bar"><i></i><i></i><i></i><span class="mono">suivi-atelier</span></span>
@@ -221,9 +216,8 @@
         <ul class="stack mono"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>SQLite</li><li>ISO 9001</li></ul>
       </div>
     </article>
-
-    <!-- Échéancier -->
-    <article class="proj feature reveal" data-cat="soft">
+    <article class="station feature" data-zone="A" data-side="r">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 02</div>
       <div class="gallery">
         <button type="button" class="g-main" aria-label="Agrandir / Enlarge">
           <span class="ui-bar"><i></i><i></i><i></i><span class="mono">echeancier-fournisseurs</span></span>
@@ -240,9 +234,8 @@
         <ul class="stack mono"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>SQLite</li><li><span lang="fr">Sécurité</span><span lang="en">Security</span></li></ul>
       </div>
     </article>
-
-    <!-- Site Tunicold -->
-    <article class="proj reveal" data-cat="soft">
+    <article class="station std" data-zone="A" data-side="l">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 03</div>
       <div class="shot browser" aria-hidden="true">
         <div class="ui-bar"><i></i><i></i><i></i><span class="mono">tunicold.tn</span></div>
         <img src="assets/img/site-tunicold.jpg" alt="" loading="lazy" width="1048" height="716">
@@ -255,9 +248,8 @@
         <ul class="stack mono"><li>Next.js 15</li><li>React 19</li><li>Tailwind</li><li>PostgreSQL</li></ul>
       </div>
     </article>
-
-    <!-- Vidéo -->
-    <article class="proj media reveal" data-cat="soft">
+    <article class="station media" data-zone="A" data-side="r">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 04</div>
       <img src="assets/img/video-tunicold.jpg" alt="Image extraite de la vidéo animée TUNICOLD : un chauffeur dont le groupe frigorifique est en panne" loading="lazy" width="1280" height="720">
       <div class="proj-body">
         <p class="tag mono"><span lang="fr">Communication · animation</span><span lang="en">Marketing · animation</span></p>
@@ -267,9 +259,8 @@
         <ul class="stack mono"><li>JavaScript</li><li>Playwright</li><li>FFmpeg</li></ul>
       </div>
     </article>
-
-    <!-- Capot -->
-    <article class="proj reveal" data-cat="ind">
+    <article class="station std" data-zone="B" data-side="l">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 05</div>
       <div class="shot diagram" aria-hidden="true">
         <svg viewBox="0 0 320 150">
           <g class="d-step"><rect x="10" y="48" width="62" height="54" rx="6" class="d-box"/><text x="41" y="72" text-anchor="middle" class="d-txt">CAO</text><text x="41" y="88" text-anchor="middle" class="d-txt s">3D</text></g>
@@ -288,9 +279,8 @@
         <ul class="stack mono"><li>SolidWorks</li><li><span lang="fr">Thermoformage</span><span lang="en">Thermoforming</span></li></ul>
       </div>
     </article>
-
-    <!-- Hydraulique -->
-    <article class="proj reveal" data-cat="ind">
+    <article class="station std" data-zone="B" data-side="r">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 06</div>
       <div class="shot diagram" aria-hidden="true">
         <svg viewBox="0 0 320 150" role="img">
           <rect x="20" y="22" width="280" height="10" rx="2" class="d-roof"/>
@@ -311,9 +301,8 @@
         <ul class="stack mono"><li><span lang="fr">Dimensionnement</span><span lang="en">Sizing</span></li><li>SolidWorks</li></ul>
       </div>
     </article>
-
-    <!-- IoT poissons -->
-    <article class="proj reveal" data-cat="emb">
+    <article class="station std" data-zone="C" data-side="l">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 07</div>
       <div class="shot diagram" aria-hidden="true">
         <svg viewBox="0 0 320 150">
           <rect x="18" y="20" width="70" height="34" rx="4" class="d-box"/><text x="53" y="41" text-anchor="middle" class="d-txt">PV</text>
@@ -332,9 +321,8 @@
         <ul class="stack mono"><li>ESP32</li><li>C/C++</li><li>Python</li><li>ML</li></ul>
       </div>
     </article>
-
-    <!-- LoRa -->
-    <article class="proj reveal" data-cat="emb">
+    <article class="station std" data-zone="C" data-side="r">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 08</div>
       <div class="shot diagram" aria-hidden="true">
         <svg viewBox="0 0 320 150">
           <path class="d-axis" d="M40 14 V122 H304"/>
@@ -352,9 +340,18 @@
         <ul class="stack mono"><li>LoRa</li><li>MATLAB</li><li>ML</li></ul>
       </div>
     </article>
-
-    <!-- PV -->
-    <article class="proj half reveal" data-cat="emb">
+    <article class="station std" data-zone="C" data-side="l">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 09</div><div class="shot diagram" aria-hidden="true">
+        <svg viewBox="0 0 320 150">
+          <g class="d-pv"><path d="M30 92 L70 40 H150 L110 92 Z"/><path d="M50 66 H130 M90 40 L70 92 M110 40 L90 92 M130 40 L110 92" class="d-grid"/></g>
+          <rect x="140" y="98" width="56" height="26" rx="4" class="d-box acc"/><text x="168" y="115" text-anchor="middle" class="d-txt w">Arduino</text>
+          <path class="d-line" d="M100 92 V111 H140 M196 111 H220"/>
+          <path class="d-axis" d="M222 30 V124 H306"/>
+          <path class="d-fit" d="M226 112 C250 108, 262 60, 278 56 S300 70, 304 66"/>
+          <circle cx="278" cy="56" r="5" class="d-alert"/>
+          <text x="264" y="24" class="d-txt s">I(V)</text>
+        </svg>
+      </div>
       <div class="proj-body">
         <p class="tag mono"><span lang="fr">Énergie · données</span><span lang="en">Energy · data</span></p>
         <h3><span lang="fr">Détection de défauts photovoltaïques</span><span lang="en">Photovoltaic fault detection</span></h3>
@@ -363,9 +360,18 @@
         <ul class="stack mono"><li>Arduino</li><li>Python</li><li>MATLAB</li></ul>
       </div>
     </article>
-
-    <!-- Non-voyants -->
-    <article class="proj half reveal" data-cat="emb">
+    <article class="station std" data-zone="C" data-side="r">
+      <div class="st-num mono"><span lang="fr">Poste</span><span lang="en">Station</span> 10</div><div class="shot diagram" aria-hidden="true">
+        <svg viewBox="0 0 320 150">
+          <rect x="22" y="52" width="76" height="46" rx="6" class="d-box acc"/><text x="60" y="79" text-anchor="middle" class="d-txt w">RPi</text>
+          <circle cx="60" cy="42" r="9" class="d-box"/>
+          <path d="M70 40 L250 8 M70 44 L250 96" class="d-cone"/>
+          <rect x="232" y="34" width="40" height="52" rx="4" class="d-obst"/>
+          <text x="252" y="114" text-anchor="middle" class="d-txt s">obstacle</text>
+          <path class="d-wave" d="M108 128 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 q8 10 16 0"/>
+          <text x="60" y="122" text-anchor="middle" class="d-txt s">)))</text>
+        </svg>
+      </div>
       <div class="proj-body">
         <p class="tag mono"><span lang="fr">Vision par ordinateur</span><span lang="en">Computer vision</span></p>
         <h3><span lang="fr">Aide à la navigation pour non-voyants</span><span lang="en">Navigation aid for blind users</span></h3>
@@ -374,7 +380,17 @@
         <ul class="stack mono"><li>Raspberry Pi</li><li>OpenCV</li><li>Linux</li></ul>
       </div>
     </article>
-
+      </div>
+      <div class="lab-door" aria-hidden="true">
+        <div class="door l"><span class="door-line"></span></div>
+        <div class="door r"><span class="door-line"></span></div>
+        <div class="door-sign"><p class="mono">LAB · W. KHRIJI</p><b><span lang="fr">Laboratoire de projets</span><span lang="en">Project laboratory</span></b><span class="mono hint"><span lang="fr">Défilez pour entrer ↓</span><span lang="en">Scroll to enter ↓</span></span></div>
+      </div>
+      <div class="lab-hud" aria-hidden="true">
+        <div class="hud-top"><span class="mono hud-st"></span><span class="mono hud-zone"></span></div>
+        <div class="hud-bot"><div class="hud-ticks"></div><span class="mono hud-hint"><span lang="fr">Défilez pour avancer</span><span lang="en">Scroll to move forward</span></span></div>
+      </div>
+    </div>
   </div>
 </section>
 

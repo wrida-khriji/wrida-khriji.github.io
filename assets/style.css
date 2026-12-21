@@ -292,3 +292,118 @@ h2{font:700 clamp(2rem,4vw,3rem)/1.08 var(--head);letter-spacing:-.03em;margin:0
   .kv{grid-template-columns:1fr;gap:12px}
   .tl-body{padding:20px}
 }
+
+/* =====================================================================
+   LE LABO : couloir 3D parcouru au défilement
+   ===================================================================== */
+#projets{padding-top:120px}
+#projets .sec-head{margin-bottom:0;padding-bottom:40px}
+.lab{position:relative;height:1200vh}
+.lab-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 46%;
+  background:radial-gradient(ellipse 40% 35% at 50% 46%,#123077 0%,#0A1638 30%,#05070D 75%)}
+.lab-world{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.room,.deco,.station{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.pl{position:absolute;left:0;top:0;transform-origin:0 0;backface-visibility:visible}
+.pl.floor{width:2000px;height:1300px;
+  background:
+    linear-gradient(90deg,transparent 49.6%,rgba(124,196,255,.55) 49.6%,rgba(124,196,255,.55) 50.4%,transparent 50.4%),
+    linear-gradient(rgba(76,141,255,.22) 2px,transparent 2px) 0 0/100% 130px,
+    linear-gradient(90deg,rgba(76,141,255,.16) 2px,transparent 2px) 0 0/125px 100%,
+    linear-gradient(90deg,#060B18,#0A1430 50%,#060B18)}
+.pl.ceil{width:2000px;height:1300px;
+  background:
+    linear-gradient(90deg,transparent 30%,rgba(170,210,255,.0) 30%,rgba(170,210,255,.0) 70%,transparent 70%),
+    repeating-linear-gradient(180deg,transparent 0 180px,rgba(150,200,255,.75) 180px 200px,transparent 200px 325px),
+    linear-gradient(90deg,#04060D,#070E20 50%,#04060D);
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 100%)}
+.pl.ceil::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04060D 0,transparent 35%,transparent 65%,#04060D 100%)}
+.pl.wall{width:1300px;height:840px;
+  background:
+    linear-gradient(rgba(5,7,13,.0),rgba(5,7,13,.0)),
+    linear-gradient(transparent 63%,rgba(76,141,255,.55) 63%,rgba(76,141,255,.55) 63.5%,transparent 63.5%),
+    repeating-linear-gradient(90deg,rgba(124,196,255,.10) 0 2px,transparent 2px 325px),
+    linear-gradient(180deg,#070D1D,#0B1630 60%,#070D1D)}
+.pl.end{width:2000px;height:840px;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(ellipse at 50% 40%,rgba(59,123,255,.35),transparent 60%),linear-gradient(180deg,#081028,#0C1A3C);border:2px solid rgba(124,196,255,.35)}
+.end-in p{font:500 22px var(--mono);letter-spacing:.2em;color:var(--accent-2);margin:0 0 20px}
+.end-in b{display:block;font:700 76px/1 var(--head);letter-spacing:-.03em;color:#fff;margin-bottom:40px}
+.end-in .btns{display:flex;gap:20px;justify-content:center}
+.end-in a{font:600 26px var(--sans);text-decoration:none;color:#fff;padding:20px 34px;border-radius:14px;border:2px solid rgba(124,196,255,.5);background:rgba(76,141,255,.12)}
+.end-in a.primary{background:linear-gradient(135deg,#3B7BFF,#1D4ED8);border-color:transparent;box-shadow:0 20px 50px -14px rgba(59,123,255,.9)}
+
+/* décor des postes */
+.pad{position:absolute;left:-330px;top:-330px;width:660px;height:660px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,196,255,.55) 0,rgba(76,141,255,.25) 28%,rgba(76,141,255,.08) 50%,transparent 70%);
+  box-shadow:0 0 0 3px rgba(124,196,255,.35) inset}
+.pad::after{content:"";position:absolute;inset:110px;border-radius:50%;border:2px dashed rgba(124,196,255,.5)}
+.beam{position:absolute;left:-240px;width:480px;height:440px;background:linear-gradient(0deg,rgba(76,141,255,.30),rgba(76,141,255,0));-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.fnum{position:absolute;left:-200px;top:-90px;width:400px;text-align:center;font:700 180px/1 var(--head);color:rgba(124,196,255,.16);letter-spacing:-.04em}
+.zsign{position:absolute;width:900px;left:-450px;top:-70px;text-align:center}
+.zsign span{display:block;font:500 26px var(--mono);letter-spacing:.3em;color:var(--accent-2)}
+.zsign b{display:block;font:700 84px/1.05 var(--head);letter-spacing:-.03em;color:rgba(232,237,247,.92);text-shadow:0 0 40px rgba(76,141,255,.6)}
+
+/* écrans des postes */
+.station{width:980px;left:-490px;top:-300px;display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;
+  border-radius:22px;overflow:hidden;font-size:19px;
+  background:linear-gradient(180deg,rgba(16,28,58,.96),rgba(8,14,30,.97));border:2px solid rgba(124,196,255,.28);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 60px -20px rgba(76,141,255,.35);transition:box-shadow .4s,border-color .4s;pointer-events:none}
+.station.on{border-color:rgba(124,196,255,.7);box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 120px -10px rgba(76,141,255,.75);pointer-events:auto}
+.st-num{position:absolute;z-index:2;top:16px;left:16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(5,7,13,.75);border:1px solid rgba(124,196,255,.4);padding:5px 10px;border-radius:7px}
+.station .gallery{border:0;padding:56px 24px 22px;justify-content:center}
+.station .shot,.station > img{border:0;height:100%;min-height:420px;aspect-ratio:auto}
+.station > img{width:100%;object-fit:cover}
+.station .shot.browser{padding:56px 22px 22px}
+.station .shot.browser img{height:calc(100% - 22px)}
+.station .shot.diagram{padding:56px 30px 30px}
+.station .shot.diagram svg{max-height:300px}
+.station .proj-body{padding:40px 38px;justify-content:center;gap:14px;border-left:1px solid var(--line)}
+.station .tag{font-size:13px}
+.station h3{font:600 34px/1.15 var(--head);letter-spacing:-.02em;margin:0}
+.station .proj-body p{margin:0;color:var(--ink-2);font-size:18px;line-height:1.6}
+.station .stack{margin-top:8px}
+.station .stack li{font-size:14px}
+.station .g-note{font-size:12px}
+.d-pv path:first-child{fill:#0F1A33;stroke:var(--accent-2);stroke-width:1.4}
+.d-grid{fill:none;stroke:rgba(124,196,255,.45);stroke-width:1}
+.d-alert{fill:#F87171;filter:drop-shadow(0 0 6px #F87171)}
+.d-cone{fill:none;stroke:rgba(124,196,255,.5);stroke-width:1.2;stroke-dasharray:3 4}
+.d-obst{fill:rgba(248,113,113,.15);stroke:#F87171;stroke-width:1.4}
+.d-wave{fill:none;stroke:var(--accent-2);stroke-width:1.6}
+
+/* portes d'entrée */
+.lab-door{position:absolute;inset:0;pointer-events:none;z-index:3}
+.door{position:absolute;top:0;bottom:0;width:50.5%;
+  background:repeating-linear-gradient(0deg,rgba(124,196,255,.05) 0 2px,transparent 2px 80px),linear-gradient(90deg,#0A1430,#0F1D45 60%,#0A1430);
+  box-shadow:0 0 0 1px rgba(124,196,255,.25) inset;will-change:transform}
+.door.l{left:0;border-right:2px solid rgba(124,196,255,.6)}
+.door.r{right:0;border-left:2px solid rgba(124,196,255,.6)}
+.door-line{position:absolute;top:50%;width:46%;height:6px;border-radius:3px;background:linear-gradient(90deg,#3B7BFF,#7CC4FF);box-shadow:0 0 20px #4C8DFF}
+.door.l .door-line{right:24px}.door.r .door-line{left:24px}
+.door-sign{position:absolute;left:50%;top:30%;transform:translateX(-50%);text-align:center;padding:26px 40px;border-radius:16px;background:rgba(5,7,13,.85);border:1px solid rgba(124,196,255,.45);box-shadow:0 0 60px -10px rgba(76,141,255,.6)}
+.door-sign p{margin:0 0 8px;color:var(--accent-2);letter-spacing:.25em}
+.door-sign b{display:block;font:700 clamp(1.6rem,3vw,2.4rem)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:12px}
+.door-sign .hint{color:var(--ink-2)}
+
+/* HUD */
+.lab-hud{position:absolute;inset:0;pointer-events:none;z-index:4}
+.hud-top{position:absolute;top:86px;left:0;right:0;display:flex;justify-content:space-between;padding:0 max(24px,calc(50vw - 590px))}
+.hud-top span{background:rgba(5,7,13,.7);border:1px solid var(--line-2);padding:7px 12px;border-radius:8px;color:var(--accent-2);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.hud-bot{position:absolute;bottom:22px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hud-ticks{display:flex;gap:8px;pointer-events:auto}
+.hud-ticks button{width:30px;height:6px;border:0;border-radius:3px;background:rgba(124,196,255,.22);cursor:pointer;padding:0;transition:background .2s,width .2s}
+.hud-ticks button.on{background:var(--accent);width:46px;box-shadow:0 0 12px var(--accent)}
+.hud-hint{color:var(--muted);font-size:.72rem}
+.lab-hud,.lab-door .door-sign{transition:opacity .3s}
+
+/* version liste : téléphones et animations réduites */
+html.lab-flat .lab{height:auto}
+html.lab-flat .lab-stage{position:static;height:auto;overflow:visible;perspective:none;background:none;padding:0 0 10px}
+html.lab-flat .lab-world{position:static;width:min(var(--w),100% - 32px);height:auto;margin:0 auto;transform:none!important;display:grid;gap:18px}
+html.lab-flat .station{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;display:flex!important;flex-direction:column;font-size:16px;pointer-events:auto;visibility:visible!important}
+html.lab-flat .room,html.lab-flat .deco,html.lab-flat .lab-door,html.lab-flat .lab-hud{display:none}
+html.lab-flat .station .shot,html.lab-flat .station > img{min-height:0;aspect-ratio:16/9}
+html.lab-flat .station .gallery,html.lab-flat .station .shot.browser,html.lab-flat .station .shot.diagram{padding:52px 16px 16px}
+html.lab-flat .station .proj-body{padding:22px;border-left:0;border-top:1px solid var(--line)}
+html.lab-flat .station h3{font-size:22px}
+html.lab-flat .station .proj-body p{font-size:15px}
+.room,.deco{pointer-events:none}

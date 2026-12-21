@@ -193,6 +193,149 @@
     });
   }
 
+  /* ---- Le labo : couloir 3D parcouru au défilement ---- */
+  var lab = document.getElementById("labo");
+  if (lab) (function () {
+    var world = lab.querySelector(".lab-world");
+    var stations = [].slice.call(lab.querySelectorAll(".station"));
+    var N = stations.length, GAP = 1300, VIEW = 430, SIDE = 330, Z0 = 600, UNITS = N + 1.5;
+    var ZONES = {
+      A: { fr: "Zone A · Logiciel", en: "Zone A · Software" },
+      B: { fr: "Zone B · Mécanique & hydraulique", en: "Zone B · Mechanics & hydraulics" },
+      C: { fr: "Zone C · Embarqué, IoT & IA", en: "Zone C · Embedded, IoT & AI" }
+    };
+    var endZ = -(N + 1) * GAP;
+    stations.forEach(function (st, i) {
+      st._z = -(i + 1) * GAP; st._s = st.getAttribute("data-side") === "l" ? -1 : 1;
+      st.style.transform = "translate3d(" + (st._s * SIDE) + "px,-40px," + st._z + "px) rotateY(" + (-st._s * 16) + "deg)";
+    });
+
+    /* décor : salles, sols, murs, plafonds, pastilles, panneaux de zone, mur de sortie */
+    var html = "", rooms = [];
+    for (var k = 0; k < N + 3; k++) {
+      var z = Z0 - k * GAP;
+      html += '<div class="room" data-z="' + z + '">' +
+        '<div class="pl floor" style="transform:translate3d(-1000px,380px,' + z + 'px) rotateX(-90deg)"></div>' +
+        '<div class="pl ceil" style="transform:translate3d(-1000px,-460px,' + z + 'px) rotateX(-90deg)"></div>' +
+        '<div class="pl wall" style="transform:translate3d(-1000px,-460px,' + z + 'px) rotateY(90deg)"></div>' +
+        '<div class="pl wall" style="transform:translate3d(1000px,-460px,' + z + 'px) rotateY(90deg)"></div></div>';
+    }
+    var lastZone = null;
+    stations.forEach(function (st, i) {
+      var x = st._s * SIDE;
+      html += '<div class="deco" data-z="' + st._z + '" style="transform:translate3d(' + x + 'px,379px,' + st._z + 'px) rotateX(90deg)"><div class="pad"></div></div>';
+      html += '<div class="deco" data-z="' + (st._z + 430) + '" style="transform:translate3d(' + x + 'px,379px,' + (st._z + 430) + 'px) rotateX(90deg)"><div class="fnum">' + (i < 9 ? "0" : "") + (i + 1) + "</div></div>";
+      var zn = st.getAttribute("data-zone");
+      if (zn !== lastZone) {
+        lastZone = zn;
+        var wx = -st._s * 995, ry = st._s < 0 ? -90 : 90;
+        html += '<div class="deco zone-deco" data-z="' + (st._z + 650) + '" data-zone="' + zn + '" style="transform:translate3d(' + wx + "px,-150px," + (st._z + 650) + "px) rotateY(" + ry + 'deg)"><div class="zsign"><span>ZONE ' + zn + '</span><b></b></div></div>';
+      }
+    });
+    html += '<div class="deco end-deco" data-z="' + (endZ - 400) + '" style="transform:translate3d(-1000px,-460px,' + (endZ - 400) + 'px)"><div class="pl end" style="pointer-events:auto"><div class="end-in">' +
+      '<p>LAB · W. KHRIJI</p><b class="end-t"></b><div class="btns"><a class="primary" href="#parcours"></a><a href="#contact"></a></div></div></div></div>';
+    world.insertAdjacentHTML("afterbegin", html);
+    rooms = [].slice.call(world.querySelectorAll(".room, .deco"));
+    function fillTexts() {
+      var l = root.getAttribute("data-lang") || "fr";
+      world.querySelectorAll(".zone-deco").forEach(function (d) {
+        d.querySelector("b").textContent = ZONES[d.getAttribute("data-zone")][l].split(" · ")[1];
+      });
+      var e = world.querySelector(".end-in");
+      e.querySelector(".end-t").textContent = l === "fr" ? "Fin de la visite" : "End of the tour";
+      e.querySelector("a.primary").textContent = l === "fr" ? "Voir mon parcours" : "See my experience";
+      e.querySelector("a:not(.primary)").textContent = l === "fr" ? "Me contacter" : "Contact me";
+    }
+    fillTexts();
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { fillTexts(); cur = -1; tick(); }); });
+
+    /* positions de caméra */
+    var pts = [{ x: 0, z: Z0 + 300 }];
+    stations.forEach(function (st) { pts.push({ x: st._s * SIDE * 0.95, z: st._z + VIEW }); });
+    pts.push({ x: 0, z: endZ - 400 + 1050 });
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function camAt(u) {
+      if (u < 0.35) return { x: 0, z: pts[0].z, door: ease(u / 0.35) };
+      if (u < 1) { var t = ease((u - 0.35) / 0.65); return { x: pts[1].x * t, z: pts[0].z + (pts[1].z - pts[0].z) * t, door: 1 }; }
+      var i = Math.floor(u), f = u - i;
+      if (i > N) return { x: pts[N + 1].x, z: pts[N + 1].z, door: 1 };
+      if (f < 0.42) return { x: pts[i].x, z: pts[i].z, door: 1 };
+      var a = pts[i], b = pts[i + 1], t2 = ease((f - 0.42) / 0.58);
+      return { x: a.x + (b.x - a.x) * t2, z: a.z + (b.z - a.z) * t2, door: 1 };
+    }
+
+    /* HUD */
+    var hud = lab.querySelector(".lab-hud"), hudSt = lab.querySelector(".hud-st"), hudZone = lab.querySelector(".hud-zone");
+    var ticks = lab.querySelector(".hud-ticks"), doors = lab.querySelectorAll(".door"), sign = lab.querySelector(".door-sign");
+    for (var t = 0; t < N; t++) {
+      var bt = document.createElement("button"); bt.type = "button"; bt.setAttribute("aria-label", "Poste " + (t + 1));
+      (function (n) { bt.addEventListener("click", function () { goTo(n + 1.15); }); })(t);
+      ticks.appendChild(bt);
+    }
+    var tickBtns = ticks.querySelectorAll("button");
+    function span() { return lab.offsetHeight - window.innerHeight; }
+    function goTo(u) {
+      var y = lab.getBoundingClientRect().top + window.scrollY + (u / UNITS) * span();
+      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    }
+
+    var flat = false, target = 0, cur = -1, raf = 0;
+    function readScroll() {
+      var r = lab.getBoundingClientRect();
+      target = clamp(-r.top / Math.max(1, span()), 0, 1) * UNITS;
+    }
+    function render(u) {
+      var c = camAt(u);
+      world.style.transform = "translate3d(" + (-c.x).toFixed(1) + "px,0," + (-c.z).toFixed(1) + "px)";
+      doors[0].style.transform = "translateX(" + (-c.door * 101) + "%)";
+      doors[1].style.transform = "translateX(" + (c.door * 101) + "%)";
+      sign.style.opacity = clamp(1 - c.door * 2.5, 0, 1);
+      hud.style.opacity = clamp((u - 0.6) * 3, 0, 1);
+      stations.forEach(function (st) {
+        var d = c.z - st._z;
+        var vis = d > 110 && d < 6800;
+        st.style.visibility = vis ? "visible" : "hidden";
+        if (vis) st.style.opacity = clamp(1 - (d - 1400) / 4200, 0.06, 1) * clamp((d - 110) / 120, 0, 1);
+        st.classList.toggle("on", Math.abs(d - VIEW) < 240);
+      });
+      rooms.forEach(function (rm) {
+        var z = +rm.getAttribute("data-z"), isRoom = rm.classList.contains("room");
+        var near = isRoom ? (z - GAP < c.z + 50 && z > c.z - 7800) : (z < c.z - 40 && z > c.z - 7800);
+        rm.style.display = near ? "" : "none";
+      });
+      var l = root.getAttribute("data-lang") || "fr";
+      var idx = clamp(Math.round(u - 0.2), 1, N);
+      if (u >= N + 0.7) { hudSt.textContent = l === "fr" ? "Sortie" : "Exit"; hudZone.textContent = "LAB · W. KHRIJI"; }
+      else {
+        hudSt.textContent = (l === "fr" ? "Poste " : "Station ") + (idx < 10 ? "0" : "") + idx + " / " + N;
+        hudZone.textContent = ZONES[stations[idx - 1].getAttribute("data-zone")][l];
+      }
+      tickBtns.forEach(function (b, i) { b.classList.toggle("on", i === idx - 1 && u < N + 0.7); });
+    }
+    function tick() {
+      raf = 0;
+      if (flat) return;
+      if (cur < 0) cur = target;
+      cur += (target - cur) * (reduce ? 1 : 0.16);
+      if (Math.abs(target - cur) < 0.0008) cur = target;
+      render(cur);
+      if (cur !== target) raf = requestAnimationFrame(tick);
+    }
+    function onScroll() { if (flat) return; readScroll(); if (!raf) raf = requestAnimationFrame(tick); }
+    var mq = window.matchMedia("(max-width: 760px)");
+    function setMode() {
+      flat = mq.matches || reduce;
+      root.classList.toggle("lab-flat", flat);
+      lab.style.height = flat ? "" : (UNITS * 85 + 100) + "vh";
+      if (!flat) { readScroll(); cur = -1; tick(); }
+    }
+    if (mq.addEventListener) mq.addEventListener("change", setMode); else mq.addListener(setMode);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    setMode();
+  })();
+
   /* ---- Lien actif dans le menu ---- */
   var navLinks = document.querySelectorAll(".links a");
   if ("IntersectionObserver" in window) {
