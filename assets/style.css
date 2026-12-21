@@ -535,3 +535,15 @@ html.lab-flat .station .skills{grid-template-columns:1fr}
 .station .sk h3{font:600 .74rem var(--mono);margin:0 0 10px}
 .station .tools li{font-size:.8rem;padding:3px 8px}
 .station.dark .kn{display:none}
+
+/* fluidité : calques figés, pas d'effets coûteux pendant le déplacement */
+.station,.pl,.deco,.leaf{will-change:transform;backface-visibility:hidden}
+.st-inner,.station.on .st-inner{transition:none;box-shadow:0 26px 50px -28px rgba(90,55,25,.45)}
+.station.on .st-inner{border-color:rgba(184,87,42,.65)}
+.hud-top span{backdrop-filter:none;-webkit-backdrop-filter:none}
+.zsign b{text-shadow:none}
+.pad{box-shadow:none}
+.st-inner.shut > :not(.leaf){visibility:hidden}
+.hall{position:absolute;inset:0;width:100%;height:100%;display:block}
+html.lab-flat .hall{display:none}
+.end-in a:not(.primary){color:var(--ink);background:rgba(251,246,238,.9)}

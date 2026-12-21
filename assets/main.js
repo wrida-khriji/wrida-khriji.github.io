@@ -216,13 +216,56 @@
 
     /* décor : salles, sols, murs, plafonds, pastilles, panneaux de zone, mur de sortie */
     var html = "", rooms = [];
-    for (var k = 0; k < N + 3; k++) {
-      var z = Z0 - k * GAP;
-      html += '<div class="room" data-z="' + z + '">' +
-        '<div class="pl floor" style="transform:translate3d(-1000px,520px,' + z + 'px) rotateX(-90deg)"></div>' +
-        '<div class="pl ceil" style="transform:translate3d(-1000px,-640px,' + z + 'px) rotateX(-90deg)"></div>' +
-        '<div class="pl wall" style="transform:translate3d(-1000px,-640px,' + z + 'px) rotateY(90deg)"></div>' +
-        '<div class="pl wall" style="transform:translate3d(1000px,-640px,' + z + 'px) rotateY(90deg)"></div></div>';
+    /* couloir dessiné en perspective sur un canvas (bien plus léger que des murs en 3D) */
+    var stage = lab.querySelector(".lab-stage");
+    var hall = document.createElement("canvas"); hall.className = "hall"; hall.setAttribute("aria-hidden", "true");
+    stage.insertBefore(hall, stage.firstChild);
+    var hctx = hall.getContext("2d"), HW = 0, HH = 0, HDPR = 1;
+    function sizeHall() {
+      HDPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      HW = stage.clientWidth; HH = stage.clientHeight;
+      hall.width = Math.round(HW * HDPR); hall.height = Math.round(HH * HDPR);
+      hctx.setTransform(HDPR, 0, 0, HDPR, 0, 0);
+    }
+    var PERSP = 1100, WX = 1000, FY = 520, CY = -640;
+    function drawHall(c) {
+      if (!HW) sizeHall();
+      var ox = HW / 2, oy = HH * 0.46, g = hctx;
+      function P(x, y, z) { var dz = c.z - z, k = PERSP / (PERSP + dz - PERSP * 0 ); return [ox + (x - c.x) * k, oy + y * k, k]; }
+      var zn = c.z + 850, zf = c.z - 9000;
+      function quad(a, b, cc, d, fill) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(cc[0], cc[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fillStyle = fill; g.fill(); }
+      g.clearRect(0, 0, HW, HH);
+      var vx = ox - c.x * 0, vy = oy;
+      // sol, plafond, murs
+      var fl = g.createLinearGradient(0, oy, 0, HH); fl.addColorStop(0, "#E9D6B8"); fl.addColorStop(1, "#F3E6D1");
+      quad(P(-WX, FY, zn), P(WX, FY, zn), P(WX, FY, zf), P(-WX, FY, zf), fl);
+      var ce = g.createLinearGradient(0, 0, 0, oy); ce.addColorStop(0, "#E6D1AF"); ce.addColorStop(1, "#EEDDC3");
+      quad(P(-WX, CY, zn), P(WX, CY, zn), P(WX, CY, zf), P(-WX, CY, zf), ce);
+      var wl = g.createLinearGradient(0, 0, ox, 0); wl.addColorStop(0, "#DCC39C"); wl.addColorStop(1, "#E9D5B5");
+      quad(P(-WX, CY, zn), P(-WX, FY, zn), P(-WX, FY, zf), P(-WX, CY, zf), wl);
+      var wr = g.createLinearGradient(HW, 0, ox, 0); wr.addColorStop(0, "#DCC39C"); wr.addColorStop(1, "#E9D5B5");
+      quad(P(WX, CY, zn), P(WX, FY, zn), P(WX, FY, zf), P(WX, CY, zf), wr);
+      function line(a, b, col, w) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      // lignes longitudinales du sol
+      for (var x = -WX; x <= WX; x += 125) line(P(x, FY, zn), P(x, FY, zf), x === 0 ? "rgba(184,87,42,.55)" : "rgba(120,80,40,.13)", x === 0 ? 2.2 : 1);
+      // bandeau lumineux des murs
+      line(P(-WX, 95, zn), P(-WX, 95, zf), "rgba(184,87,42,.55)", 2); line(P(WX, 95, zn), P(WX, 95, zf), "rgba(184,87,42,.55)", 2);
+      // lignes transversales, montants des murs, néons du plafond (ils défilent avec la marche)
+      var step = 130, z0 = Math.floor(zn / step) * step;
+      for (var z = z0; z > zf; z -= step) {
+        var a = P(-WX, FY, z), b = P(WX, FY, z), al = Math.min(1, a[2] * 1.4);
+        line(a, b, "rgba(120,80,40," + (0.16 * al).toFixed(3) + ")", 1);
+        if (Math.round(z / step) % 5 === 0) {
+          line(P(-WX, CY, z), P(-WX, FY, z), "rgba(120,80,40," + (0.18 * al).toFixed(3) + ")", 1.2);
+          line(P(WX, CY, z), P(WX, FY, z), "rgba(120,80,40," + (0.18 * al).toFixed(3) + ")", 1.2);
+          var l1 = P(-260, CY, z), l2 = P(260, CY, z), l3 = P(260, CY, z - 22), l4 = P(-260, CY, z - 22);
+          quad(l1, l2, l3, l4, "rgba(255,246,228," + (0.95 * al).toFixed(3) + ")");
+        }
+      }
+      // brume vers le fond
+      var fog = g.createRadialGradient(ox, oy, 0, ox, oy, Math.max(HW, HH) * 0.45);
+      fog.addColorStop(0, "rgba(247,231,205,.95)"); fog.addColorStop(0.35, "rgba(247,231,205,.35)"); fog.addColorStop(1, "rgba(247,231,205,0)");
+      g.fillStyle = fog; g.fillRect(0, 0, HW, HH);
     }
     var lastZone = null;
     stations.forEach(function (st, i) {
@@ -309,6 +352,7 @@
     function render(u) {
       var c = camAt(u);
       world.style.transform = "translate3d(" + (-c.x).toFixed(1) + "px,0," + (-c.z).toFixed(1) + "px)";
+      if (c.door > 0.02) drawHall(c);
       doors[0].style.transform = "translateX(" + (-c.door * 101) + "%)";
       doors[1].style.transform = "translateX(" + (c.door * 101) + "%)";
       sign.style.opacity = clamp(1 - c.door * 1.8, 0, 1);
@@ -317,20 +361,27 @@
       hud.style.opacity = clamp((u - 0.6) * 3, 0, 1);
       stations.forEach(function (st) {
         var d = c.z - st._z;
-        var vis = d > 110 && d < 6800;
-        st.style.visibility = vis ? "visible" : "hidden";
-        if (vis) st.style.opacity = clamp(1 - (d - 1400) / 4200, 0.06, 1) * clamp((d - 110) / 120, 0, 1);
-        st.classList.toggle("on", Math.abs(d - VIEW) < 240);
-        if (vis) {
-          var op = clamp((1900 - d) / 1250, 0, 1); op = op * op * (3 - 2 * op);
-          st._leaves[0].style.transform = "translateX(" + (-op * 101) + "%)";
-          st._leaves[1].style.transform = "translateX(" + (op * 101) + "%)";
+        var vis = d > 110 && d < 5200;
+        if (st._vis !== vis) { st._vis = vis; st.style.visibility = vis ? "visible" : "hidden"; }
+        if (!vis) return;
+        var o = Math.round(clamp(1 - (d - 1400) / 3600, 0.06, 1) * clamp((d - 110) / 120, 0, 1) * 50) / 50;
+        if (st._o !== o) { st._o = o; st.style.opacity = o; }
+        var on = Math.abs(d - VIEW) < 240;
+        if (st._on !== on) { st._on = on; st.classList.toggle("on", on); }
+        var op = clamp((1900 - d) / 1250, 0, 1); op = Math.round(op * op * (3 - 2 * op) * 100) / 100;
+        if (st._op !== op) {
+          st._op = op;
+          st._leaves[0].style.transform = "translate3d(" + (-op * 101) + "%,0,0)";
+          st._leaves[1].style.transform = "translate3d(" + (op * 101) + "%,0,0)";
+          var shut = op === 0;
+          if (st._shut !== shut) { st._shut = shut; st._leaves[0].parentNode.classList.toggle("shut", shut); }
         }
       });
       rooms.forEach(function (rm) {
-        var z = +rm.getAttribute("data-z"), isRoom = rm.classList.contains("room");
-        var near = isRoom ? (z - GAP < c.z + 50 && z > c.z - 7800) : (z < c.z - 40 && z > c.z - 7800);
-        rm.style.display = near ? "" : "none";
+        if (rm._z === undefined) { rm._z = +rm.getAttribute("data-z"); rm._room = rm.classList.contains("room"); }
+        var z = rm._z;
+        var near = rm._room ? (z - GAP < c.z + 50 && z > c.z - 6200) : (z < c.z - 40 && z > c.z - 6200);
+        if (rm._near !== near) { rm._near = near; rm.style.display = near ? "" : "none"; }
       });
       var l = root.getAttribute("data-lang") || "fr";
       var idx = clamp(Math.round(u - 0.2), 1, N);
@@ -364,7 +415,7 @@
     }
     if (mq.addEventListener) mq.addEventListener("change", setMode); else mq.addListener(setMode);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () { if (!flat) centerPanels(); onScroll(); });
+    window.addEventListener("resize", function () { HW = 0; if (!flat) { centerPanels(); cur = -1; } onScroll(); });
     setMode();
   })();
 
