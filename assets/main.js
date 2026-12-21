@@ -136,31 +136,31 @@
       ctx.clearRect(0, 0, W, H);
       var R = Math.min(W, H) * 0.31, cx = W / 2, cy = H / 2;
       var halo = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.6);
-      halo.addColorStop(0, "rgba(59,123,255,0.22)"); halo.addColorStop(1, "rgba(59,123,255,0)");
+      halo.addColorStop(0, "rgba(222,160,95,0.22)"); halo.addColorStop(1, "rgba(222,160,95,0)");
       ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
       var P = pts.map(function (p) { return proj(p, R, cx, cy); });
       ctx.lineWidth = 0.8;
       edges.forEach(function (e) {
         var A = P[e[0]], B = P[e[1]], d = ((A[2] + B[2]) / 2 + 1) / 2;
-        ctx.strokeStyle = "rgba(124,196,255," + (0.5 - d * 0.42).toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(150,85,40," + (0.5 - d * 0.42).toFixed(3) + ")";
         ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
       });
       P.forEach(function (q) {
         var d = (q[2] + 1) / 2;
-        ctx.fillStyle = "rgba(" + (d < 0.5 ? "190,225,255," : "76,141,255,") + (0.95 - d * 0.7).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(" + (d < 0.5 ? "120,60,25," : "184,87,42,") + (0.95 - d * 0.7).toFixed(3) + ")";
         ctx.beginPath(); ctx.arc(q[0], q[1], 1.9 - d * 1.1, 0, 6.283); ctx.fill();
       });
       rings.forEach(function (ring, ri) {
         var RP = ring.map(function (p) { return proj(p, R, cx, cy); });
         for (var k = 0; k < RP.length; k++) {
           var A = RP[k], B = RP[(k + 1) % RP.length], d = ((A[2] + B[2]) / 2 + 1.7) / 3.4;
-          ctx.strokeStyle = "rgba(76,141,255," + (0.55 - d * 0.45).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(184,87,42," + (0.55 - d * 0.45).toFixed(3) + ")";
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke();
         }
         var idx = Math.floor(((ts * (ri ? 0.00006 : 0.00009)) % 1) * RP.length), S = RP[idx];
         var g = ctx.createRadialGradient(S[0], S[1], 0, S[0], S[1], 14);
-        g.addColorStop(0, "rgba(200,230,255,1)"); g.addColorStop(0.3, "rgba(124,196,255,0.7)"); g.addColorStop(1, "rgba(76,141,255,0)");
+        g.addColorStop(0, "rgba(255,225,180,1)"); g.addColorStop(0.3, "rgba(150,85,40,0.7)"); g.addColorStop(1, "rgba(184,87,42,0)");
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(S[0], S[1], 14, 0, 6.283); ctx.fill();
       });
       if (running && !reduce) requestAnimationFrame(draw);
